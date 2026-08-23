@@ -40,9 +40,9 @@ Compressed air enters through a plastic tube connected to a 1/4-28 UNF air coupl
 Multi-operation milling part: spot drilling (900–1,200 RPM), progressive drilling, reaming to Ø0.2510", and tapping 1/4-20 UNC and 1/4-28 UNF.
 
 - Key measurement: length 2.8127" (nominal 2.8125").
-- Challenge: Misread the "2X THRU" reaming callout on the right front holes — initially reamed only one hole per pair. Identified and corrected by re-checking the drawing.
+- Challenge: Misread the "2X THRU" reaming callout on the right front holes; initially reamed only one hole per pair. Identified and corrected by re-checking the drawing.
 
-### 2. Engine Body / Base (Sand Casting — 6061 Al)
+### 2. Engine Body / Base (Sand Casting, 6061 Al)
 
 The structural base was produced through a two-part sand casting process.
 
