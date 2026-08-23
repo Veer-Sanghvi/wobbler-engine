@@ -1,9 +1,7 @@
-# Contributing
+# A note on contributions
 
-This repo documents a real machined build, so most of its content is fixed history: the drawings the parts were made to, the per-part manufacturing reports, and the scan of the finished engine. Pull requests are still welcome where they make the documentation more accurate or more useful:
+This repo is the record of a build I did with my own hands: the drawings the parts were machined to, my per-part manufacturing reports, and the scan of the finished engine. It is a personal archive, not a community project, so I am not accepting pull requests here.
 
-- Corrections: a dimension, material, or process claim in the README or reports that does not match the drawings or the photos.
-- Clarity: better explanations of a machining step, with the reasoning.
-- Analysis: checks of the crank-pin loading numbers or the FEA study linked from the portfolio page, with your working shown.
+If you spot a factual error in the reports, open an issue and I will fix it myself with credit to you.
 
-The drawing PDFs are course material (see the Rights section of the README) and are not edited here. For anything larger, open an issue first. Keep prose in the house style: no em dashes, plain sentences.
+My repos that are open to contributions: [pressfit](https://github.com/Veer-Sanghvi/pressfit), [guzzler](https://github.com/Veer-Sanghvi/guzzler), and [restock](https://github.com/Veer-Sanghvi/restock).
