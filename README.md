@@ -1,4 +1,4 @@
-# Wobbler Engine — Air-Powered Single-Cylinder Oscillating Engine
+# Wobbler Engine: Air-Powered Single-Cylinder Oscillating Engine
 
 A single-cylinder air-powered wobbler engine, machined and assembled as a final project in Manufacturing Processes at Wentworth Institute of Technology. The engine runs on compressed air fed through a plastic tube and uses an oscillating cylinder mechanism to convert pneumatic pressure into rotary motion.
 
@@ -15,8 +15,8 @@ A single-cylinder air-powered wobbler engine, machined and assembled as a final 
 | Type | Single-cylinder oscillating (wobbler) engine |
 | Drive | Compressed air via plastic tube |
 | Materials | 6061 Aluminum (structural), Brass (piston) |
-| RPM — initial test | 1,800 |
-| RPM — after tuning | 2,340 |
+| RPM, initial test | 1,800 |
+| RPM, after tuning | 2,340 |
 | Tolerance standard | ASME Y14.5-2009 |
 | Three-place decimal | ±0.005" |
 | Reamed bores | ±0.0010" |
@@ -134,3 +134,13 @@ RPM measured using a General Radio Co. Strobotac stroboscope:
 
 - SolidWorks source files (.SLDPRT / .SLDASM) are not included. CAD produced using SolidWorks Educational.
 - Tolerances: ASME Y14.5-2009. Three-place decimal ±0.005". Reamed bores ±0.0010".
+
+---
+
+## How it works, interactively
+
+The mechanism, the port timing, the crank-pin loading at 2,340 RPM, and a CalculiX FEA study of the crank disk are walked through on the portfolio page: [veer-sanghvi.github.io/wobbler-sim.html](https://veer-sanghvi.github.io/wobbler-sim.html).
+
+## Rights
+
+My write-ups, photos, the 3D scan, and renders in this repo are licensed [CC BY 4.0](LICENSE). The dimensioned drawing set is course material from the Wentworth Manufacturing Processes drawing package, included here to document what the parts were machined to; it is not covered by that license and remains its authors' work.
