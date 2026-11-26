@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- Source scene for assets/readme/banner.png (1280x400).
+     Render: NODE_PATH=<node_modules with playwright> node render.js
+     Procedural wobbler engine in inches (wobbler-model.js), drawing-style
+     overlay: leader labels, two dimension lines and a title block. Every number
+     shown is a measured value from the machining reports in the README. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>wobbler-engine banner</title>
+<link rel="stylesheet" href="overlay.css">
+<style>
+#host{background:
+  radial-gradient(50% 70% at 66% 50%, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%),
+  radial-gradient(30% 30% at 70% 100%, rgba(198,244,50,0.05) 0%, rgba(198,244,50,0) 100%), #0B0B0C;}
+.copy{width:400px;}
+</style>
+</head>
+<body>
+<div id="host"><canvas></canvas></div>
+<div class="frame"></div>
+<svg class="overlay" id="svg"></svg>
+<div class="tags" id="tags"></div>
+<div class="copy">
+  <p class="kicker">Manufacturing Processes &middot; WIT</p>
+  <h1>Air-powered wobbler engine</h1>
+  <p class="sub">Sand cast, turned and milled from <b>6061 Al</b> and <b>brass</b>.<br>Trunnion-pivoted cylinder, no valve.<br>Measured on a stroboscope: <b>2,340 RPM</b>.</p>
+</div>
+<div class="titleblock">
+  <div><span>Part</span><b>WOBBLER ENGINE, ASSY</b></div>
+  <div><span>Material</span><b>6061 AL / BRASS</b></div>
+  <div><span>Scale</span><b>NTS</b></div>
+  <div><span>Units</span><b>IN &middot; ASME Y14.5</b></div>
+  <div><span>Drawn by</span><b>V. SANGHVI</b></div>
+</div>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three-0.160.0/three.module.min.js", "three/addons/": "./addons/" } }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { W, H, makeRenderer, makeStudio, makeFloor, project, leader, dimension } from "./annotate.js";
+import { buildWobbler } from "./wobbler-model.js";
+
+const host = document.getElementById("host");
+const renderer = makeRenderer(host.querySelector("canvas"));
+renderer.toneMappingExposure = 0.95;
+const scene = new THREE.Scene();
+makeStudio(renderer, scene, 1.2);
+makeFloor(scene, 14, 0.5, 8);
+
+const eng = buildWobbler(62);
+const rig = new THREE.Group();
+rig.add(eng.group);
+rig.rotation.y = 1.3;
+rig.position.set(2.6, 0, 0);
+scene.add(rig);
+rig.updateMatrixWorld(true);
+
+const camera = new THREE.PerspectiveCamera(19, W / H, 0.1, 100);
+camera.position.set(3.27, 3.04, 16.66);
+camera.lookAt(0.35, 1.5, 0);
+camera.updateMatrixWorld();
+
+const toW = (v) => rig.localToWorld(v.clone());
+const P = (v) => project(toW(v), camera);
+const svg = document.getElementById("svg"), tags = document.getElementById("tags");
+await document.fonts.ready;
+const A = eng.anchors;
+const labels = [
+  [A.flywheel, `FLYWHEEL <b>&Oslash;1.9561 in</b> &middot; turned 6061 Al`],
+  [A.hub, `HUB <b>&Oslash;1.0012 in</b> &middot; #8-32 set screw`],
+  [A.coupling, `AIR INLET <b>1/4-28 UNF</b> coupling`],
+  [A.cylinder, `CYLINDER <b>1.526 in</b> &middot; bore &Oslash;0.2510 REAM`],
+  [A.pivot, `TRUNNION PIVOT &middot; cylinder port &Oslash;0.09375 in`],
+  [A.piston, `PISTON <b>brass</b> &middot; cross hole &Oslash;0.136`],
+  [A.crank, `CRANK DISK <b>0.95 OD &times; 0.22</b> &middot; pin &Oslash;0.1240 REAM`],
+  [A.screw, `CYLINDER PLATE &middot; 2&times; 1/4-20 UNC &middot; base <b>sand cast</b>`],
+];
+// tag column on the right, ordered by the anchors' screen height so leaders never cross
+labels.map(([a, html]) => [P(a), html]).sort((u, v) => u[0][1] - v[0][1])
+  .forEach(([p, html], k) => leader(svg, tags, p, 1250, 46 + k * 34, html, "left"));
+dimension(svg, tags, P(eng.dims.cylLen[0]), P(eng.dims.cylLen[1]), -40, "1.526");
+// rotation arrow around the flywheel rim, the measured speed on it
+{
+  const R = 1.9561 / 2 + 0.3, pts = [];
+  for (let i = 0; i <= 40; i++) { const a = Math.PI * 1.15 - (i / 40) * Math.PI * 0.95; pts.push(P(new THREE.Vector3(R * Math.cos(a), eng.crankY + R * Math.sin(a), eng.fwZ - 0.3))); }
+  const poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+  poly.setAttribute("points", pts.map((q) => q.join(",")).join(" ")); poly.setAttribute("class", "dim"); poly.setAttribute("fill", "none"); svg.appendChild(poly);
+  const [x1, y1] = pts[pts.length - 2], [x2, y2] = pts[pts.length - 1];
+  const ux = x2 - x1, uy = y2 - y1, L = Math.hypot(ux, uy), ex = ux / L, ey = uy / L, nx = -ey, ny = ex;
+  const head = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
+  head.setAttribute("points", `${x2 + ex * 6},${y2 + ey * 6} ${x2 - ex * 5 + nx * 3},${y2 - ey * 5 + ny * 3} ${x2 - ex * 5 - nx * 3},${y2 - ey * 5 - ny * 3}`); head.setAttribute("class", "arrow"); svg.appendChild(head);
+  const t = document.createElement("div"); t.className = "dimtext"; t.textContent = "2,340 RPM"; tags.appendChild(t);
+  const m = pts[0]; t.style.left = (m[0] - 78) + "px"; t.style.top = (m[1] - 8) + "px";
+}
+dimension(svg, tags, P(eng.dims.flywheelOD[0]), P(eng.dims.flywheelOD[1]), 74, "\u00d81.9561");
+
+renderer.render(scene, camera);
+document.body.dataset.ready = "1";
+</script>
+</body>
+</html>
