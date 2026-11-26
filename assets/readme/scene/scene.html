@@ -51,14 +51,14 @@ makeFloor(scene, 14, 0.5, 8);
 const eng = buildWobbler(62);
 const rig = new THREE.Group();
 rig.add(eng.group);
-rig.rotation.y = 1.3;
-rig.position.set(3.1, 0, 0);
+rig.rotation.y = 0.85;
+rig.position.set(2.9, 0, 0);
 scene.add(rig);
 rig.updateMatrixWorld(true);
 
 const camera = new THREE.PerspectiveCamera(19, W / H, 0.1, 100);
-camera.position.set(3.27, 3.04, 16.66);
-camera.lookAt(0.35, 1.22, 0);
+camera.position.set(5.2, 10.2, 13.8);
+camera.lookAt(0.9, 0.8, 0);
 camera.updateMatrixWorld();
 
 const toW = (v) => rig.localToWorld(v.clone());
@@ -78,7 +78,7 @@ column(svg, tags, [[P(A.flywheel), `FLYWHEEL &middot; <b>turned 6061 Al</b>`]], 
 // rotation arrow around the flywheel rim, the measured speed on it
 {
   const R = 1.9561 / 2 + 0.3, pts = [];
-  for (let i = 0; i <= 40; i++) { const a = Math.PI * 1.15 - (i / 40) * Math.PI * 0.95; pts.push(P(new THREE.Vector3(R * Math.cos(a), eng.crankY + R * Math.sin(a), eng.fwZ - 0.3))); }
+  for (let i = 0; i <= 40; i++) { const a = Math.PI * 1.15 - (i / 40) * Math.PI * 0.95; pts.push(P(new THREE.Vector3(eng.crankC.x + R * Math.cos(a), eng.crankC.y + R * Math.sin(a), eng.crankC.z - 0.3))); }
   const poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
   poly.setAttribute("points", pts.map((q) => q.join(",")).join(" ")); poly.setAttribute("class", "dim"); poly.setAttribute("fill", "none"); svg.appendChild(poly);
   const [x1, y1] = pts[pts.length - 2], [x2, y2] = pts[pts.length - 1];
@@ -86,7 +86,7 @@ column(svg, tags, [[P(A.flywheel), `FLYWHEEL &middot; <b>turned 6061 Al</b>`]], 
   const head = document.createElementNS("http://www.w3.org/2000/svg", "polygon");
   head.setAttribute("points", `${x2 + ex * 6},${y2 + ey * 6} ${x2 - ex * 5 + nx * 3},${y2 - ey * 5 + ny * 3} ${x2 - ex * 5 - nx * 3},${y2 - ey * 5 - ny * 3}`); head.setAttribute("class", "arrow"); svg.appendChild(head);
   const t = document.createElement("div"); t.className = "dimtext"; t.textContent = "2,340 RPM"; tags.appendChild(t);
-  const m = pts[0]; t.style.left = (m[0] - t.getBoundingClientRect().width - 14) + "px"; t.style.top = (m[1] - 9) + "px";
+  const m = pts[pts.length - 1]; t.style.left = (m[0] + 12) + "px"; t.style.top = (m[1] - 22) + "px";
 }
 
 renderer.render(scene, camera);
