@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/readme/banner.png" alt="Wobbler engine: a procedural render of the air-powered oscillating engine with part-name callouts for the flywheel, crank disk, piston, trunnion-pivoted cylinder, cylinder plate and sand-cast base" width="100%">
+  <img src="assets/readme/banner.png" alt="Wobbler engine: a procedural render of the air-powered oscillating engine with part-name callouts for the flywheel, crank disk, piston, trunnion-pivoted cylinder and sand-cast base" width="100%">
 </p>
 
 # Wobbler Engine
