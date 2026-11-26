@@ -2,8 +2,8 @@
 <!-- Source scene for assets/readme/banner.png (1280x400).
      Render: NODE_PATH=<node_modules with playwright> node render.js
      Procedural wobbler engine in inches (wobbler-model.js), drawing-style
-     overlay: leader labels, two dimension lines and a title block. Every number
-     shown is a measured value from the machining reports in the README. -->
+     overlay: leader labels, two dimension lines and a title block. Part names, materials and
+     processes only; no dimensions are shown (the drawings are course material). -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -30,7 +30,7 @@
   <div><span>Part</span><b>WOBBLER ENGINE, ASSY</b></div>
   <div><span>Material</span><b>6061 AL / BRASS</b></div>
   <div><span>Scale</span><b>NTS</b></div>
-  <div><span>Units</span><b>IN &middot; ASME Y14.5</b></div>
+  <div><span>Units</span><b>ASME Y14.5</b></div>
   <div><span>Drawn by</span><b>V. SANGHVI</b></div>
 </div>
 <script type="importmap">
@@ -38,7 +38,7 @@
 </script>
 <script type="module">
 import * as THREE from "three";
-import { W, H, makeRenderer, makeStudio, makeFloor, project, leader, dimension } from "./annotate.js";
+import { W, H, makeRenderer, makeStudio, makeFloor, project, leader } from "./annotate.js";
 import { buildWobbler } from "./wobbler-model.js";
 
 const host = document.getElementById("host");
@@ -67,19 +67,18 @@ const svg = document.getElementById("svg"), tags = document.getElementById("tags
 await document.fonts.ready;
 const A = eng.anchors;
 const labels = [
-  [A.flywheel, `FLYWHEEL <b>&Oslash;1.9561 in</b> &middot; turned 6061 Al`],
-  [A.hub, `HUB <b>&Oslash;1.0012 in</b> &middot; #8-32 set screw`],
-  [A.coupling, `AIR INLET <b>1/4-28 UNF</b> coupling`],
-  [A.cylinder, `CYLINDER <b>1.526 in</b> &middot; bore &Oslash;0.2510 REAM`],
-  [A.pivot, `TRUNNION PIVOT &middot; cylinder port &Oslash;0.09375 in`],
-  [A.piston, `PISTON <b>brass</b> &middot; cross hole &Oslash;0.136`],
-  [A.crank, `CRANK DISK <b>0.95 OD &times; 0.22</b> &middot; pin &Oslash;0.1240 REAM`],
-  [A.screw, `CYLINDER PLATE &middot; 2&times; 1/4-20 UNC &middot; base <b>sand cast</b>`],
+  [A.flywheel, `FLYWHEEL <b>turned 6061 Al</b>`],
+  [A.hub, `HUB &middot; set screw`],
+  [A.coupling, `AIR INLET <b>threaded coupling</b>`],
+  [A.cylinder, `CYLINDER <b>bore reamed</b> &middot; 6061 Al`],
+  [A.pivot, `TRUNNION PIVOT &middot; port drilled`],
+  [A.piston, `PISTON <b>brass</b> &middot; cross hole drilled`],
+  [A.crank, `CRANK DISK <b>eccentric pin reamed</b>`],
+  [A.screw, `CYLINDER PLATE milled &middot; BASE <b>sand cast</b>`],
 ];
 // tag column on the right, ordered by the anchors' screen height so leaders never cross
 labels.map(([a, html]) => [P(a), html]).sort((u, v) => u[0][1] - v[0][1])
   .forEach(([p, html], k) => leader(svg, tags, p, 1250, 46 + k * 34, html, "left"));
-dimension(svg, tags, P(eng.dims.cylLen[0]), P(eng.dims.cylLen[1]), -40, "1.526");
 // rotation arrow around the flywheel rim, the measured speed on it
 {
   const R = 1.9561 / 2 + 0.3, pts = [];
@@ -93,7 +92,6 @@ dimension(svg, tags, P(eng.dims.cylLen[0]), P(eng.dims.cylLen[1]), -40, "1.526")
   const t = document.createElement("div"); t.className = "dimtext"; t.textContent = "2,340 RPM"; tags.appendChild(t);
   const m = pts[0]; t.style.left = (m[0] - 78) + "px"; t.style.top = (m[1] - 8) + "px";
 }
-dimension(svg, tags, P(eng.dims.flywheelOD[0]), P(eng.dims.flywheelOD[1]), 74, "\u00d81.9561");
 
 renderer.render(scene, camera);
 document.body.dataset.ready = "1";
