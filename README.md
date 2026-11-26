@@ -7,7 +7,6 @@
 A single-cylinder, air-powered oscillating engine, machined and assembled as the final project in Manufacturing Processes at Wentworth Institute of Technology. The cylinder pivots on a trunnion pin instead of using a separate valve. It runs on compressed air through a plastic tube and was measured on a stroboscope at **2,340 RPM** after tuning.
 
 <p>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-CC_BY_4.0-C6F432?style=flat-square&labelColor=141415" alt="License: CC BY 4.0"></a>
   <img src="https://img.shields.io/badge/materials-6061_Al_%2B_brass-A3A3A6?style=flat-square&labelColor=141415" alt="Materials: 6061 Al and brass">
   <img src="https://img.shields.io/badge/tolerances-ASME_Y14.5--2009-A3A3A6?style=flat-square&labelColor=141415" alt="Tolerances: ASME Y14.5-2009">
   <img src="https://img.shields.io/badge/measured-2%2C340_RPM-C6F432?style=flat-square&labelColor=141415" alt="Measured: 2,340 RPM">
@@ -105,7 +104,3 @@ After the piston rework the engine ran. RPM was measured with a General Radio Co
 ## Contributing
 
 This repo is a personal archive of a build, not a community project, so it is not accepting pull requests. If you spot a factual error in the reports, open an issue and I will fix it myself with credit to you. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Rights
-
-My write-ups, photos, the 3D scan, and renders in this repo are licensed [CC BY 4.0](LICENSE). The dimensioned drawing set is course material from the Wentworth Manufacturing Processes drawing package, included here to document what the parts were machined to; it is not covered by that license and remains its authors' work.
