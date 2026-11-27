@@ -66,15 +66,16 @@ const P = (v) => project(toW(v), camera);
 const svg = document.getElementById("svg"), tags = document.getElementById("tags");
 await document.fonts.ready;
 const A = eng.anchors;
-// six callouts split to both sides of the engine, each at its anchor's height
+// callouts: the flywheel label sits left of the engine, the other five in one right-hand column
+// sorted by anchor height, each leader leaving its tag from the edge facing the part so none cross
+column(svg, tags, [[P(A.flywheel), `FLYWHEEL &middot; <b>turned 6061 Al</b>`]], 714, "left");
 column(svg, tags, [
   [P(A.pivot), `TRUNNION PIVOT &middot; <b>port drilled</b>`],
+  [P(A.crank), `CRANK DISK &middot; <b>pin reamed</b>`],
   [P(A.cylinder), `CYLINDER &middot; <b>bore reamed</b>`],
   [P(A.piston), `PISTON &middot; <b>brass</b>`],
-  [P(A.crank), `CRANK DISK &middot; <b>pin reamed</b>`],
   [P(A.base), `BASE &middot; <b>sand cast</b>`],
-], 1256, "left");
-column(svg, tags, [[P(A.flywheel), `FLYWHEEL &middot; <b>turned 6061 Al</b>`]], 714, "left");
+], 1256, "left", 36);
 // rotation arrow around the flywheel rim, the measured speed on it
 {
   const R = 1.9561 / 2 + 0.3, pts = [];
