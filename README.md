@@ -2,7 +2,8 @@
   <img src="assets/readme/banner.png" alt="Wobbler engine: a procedural render of the air-powered oscillating engine with part-name callouts for the flywheel, crank disk, piston, trunnion-pivoted cylinder and sand-cast base" width="100%">
 </p>
 
-# Wobbler Engine
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/wordmark-dark.png"><img src="assets/readme/wordmark-light.png" alt="Wobbler Engine" height="56"></picture></h1>
+<p align="center"><b>An air-powered oscillating engine</b></p>
 
 A single-cylinder, air-powered oscillating engine, machined and assembled as the final project in Manufacturing Processes at Wentworth Institute of Technology. The cylinder pivots on a trunnion pin instead of using a separate valve. It runs on compressed air through a plastic tube and was measured on a stroboscope at **2,340 RPM** after tuning.
 
